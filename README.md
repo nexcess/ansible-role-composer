@@ -1,13 +1,18 @@
 # Ansible Role: Composer
 
-[![CI](https://github.com/geerlingguy/ansible-role-composer/workflows/CI/badge.svg?event=push)](https://github.com/geerlingguy/ansible-role-composer/actions?query=workflow%3ACI)
+[![CI](https://github.com/nexcess/ansible-role-composer/workflows/CI/badge.svg?event=push)](https://github.com/nexcess/ansible-role-composer/actions?query=workflow%3ACI)
 
 Installs Composer, the PHP Dependency Manager, on any Linux or UNIX system.
 
+This is `nexcess/ansible-role-composer`, a fork of
+[`geerlingguy/ansible-role-composer`](https://github.com/geerlingguy/ansible-role-composer).
+The role is currently unmodified from upstream — see [AGENTS.md](AGENTS.md) for how it's built and
+what to check before adding Nexcess-specific changes.
+
 ## Requirements
 
-  - `php` (version 5.4+) should be installed and working (you can use the `geerlingguy.php` role to install).
-  - `git` should be installed and working (you can use the `geerlingguy.git` role to install).
+- `php` (version 5.4+) should be installed and working (you can use the `geerlingguy.php` role to install).
+- `git` should be installed and working (you can use the `geerlingguy.git` role to install).
 
 ## Role Variables
 
@@ -77,6 +82,14 @@ None (but make sure you've installed PHP; the `geerlingguy.php` role is recommen
         - geerlingguy.composer
 
 After the playbook runs, `composer` will be placed in `/usr/local/bin/composer` (this location is configurable), and will be accessible via normal system accounts.
+
+## Testing
+
+See [AGENTS.md](AGENTS.md#commands) for the lint and Molecule commands.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
