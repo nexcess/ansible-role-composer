@@ -6,8 +6,9 @@ Installs and configures Composer, the PHP dependency manager, on a target host.
 
 The role exists so other playbooks can provision a host with a working `composer` binary
 without repeating the install/verify/PATH-configuration steps themselves. It's a single-task-file
-Ansible role, unmodified from its upstream source (`geerlingguy/ansible-role-composer`, forked
-through `nexcess/ansible-role-composer` into this repo) — nothing here is Nexcess-specific.
+Ansible role. This repo, `nexcess/ansible-role-composer`, is a fork of its upstream source
+`geerlingguy/ansible-role-composer` and is currently unmodified from it — nothing here is
+Nexcess-specific.
 `tasks/main.yml` is the only entry point: it checks whether Composer is already present, downloads
 the official installer and verifies it against Composer's published signature before running it,
 optionally self-updates to the configured branch, and writes a GitHub OAuth token into
@@ -37,9 +38,9 @@ meta/
   main.yml                 # Galaxy metadata: supported platforms, no role dependencies
 molecule/
   default/
-    converge.yml            # test playbook: installs PHP/git prerequisites, then this role
+    converge.yml            # test playbook: installs PHP/git prerequisites, then geerlingguy.composer
     molecule.yml             # Docker driver; target distro set via $MOLECULE_DISTRO
-    requirements.yml         # pulls in geerlingguy.php/git/repo-remi/repo-dotdeb for the test
+    requirements.yml         # pulls in geerlingguy.php/git/repo-remi/repo-dotdeb — NOT geerlingguy.composer itself
 README.md
 tasks/
   global-require.yml        # installs composer_global_packages, adds their vendor/bin to $PATH
@@ -59,6 +60,13 @@ ansible-lint                            # lint role structure/tasks
 molecule test                           # full scenario: create, converge, verify, destroy
 MOLECULE_DISTRO=ubuntu1804 molecule test  # pin the target distro (CI matrix: centos7, ubuntu1804, debian9)
 ```
+
+`molecule/default/converge.yml` runs the role under test as `geerlingguy.composer`, but
+`requirements.yml` doesn't install anything by that name and `meta/main.yml`'s `role_name` is
+`composer`, not `geerlingguy.composer`. A bare `molecule test` from a checkout of this repo
+only resolves the role because CI (`.github/workflows/ci.yml`) checks the code out into a
+`geerlingguy.composer`-named directory first; running it from a plain `ansible-role-composer`
+checkout will fail to find the role.
 
 ## Conventions
 

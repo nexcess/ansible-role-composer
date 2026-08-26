@@ -1,11 +1,11 @@
 # Ansible Role: Composer
 
-[![CI](https://github.com/nortoh/ansible-role-composer/workflows/CI/badge.svg?event=push)](https://github.com/nortoh/ansible-role-composer/actions?query=workflow%3ACI)
+[![CI](https://github.com/nexcess/ansible-role-composer/workflows/CI/badge.svg?event=push)](https://github.com/nexcess/ansible-role-composer/actions?query=workflow%3ACI)
 
 Installs Composer, the PHP Dependency Manager, on any Linux or UNIX system.
 
-This is a fork of [`nexcess/ansible-role-composer`](https://github.com/nexcess/ansible-role-composer),
-itself a fork of [`geerlingguy/ansible-role-composer`](https://github.com/geerlingguy/ansible-role-composer).
+This is `nexcess/ansible-role-composer`, a fork of
+[`geerlingguy/ansible-role-composer`](https://github.com/geerlingguy/ansible-role-composer).
 The role is currently unmodified from upstream — see [AGENTS.md](AGENTS.md) for how it's built and
 what to check before adding Nexcess-specific changes.
 
